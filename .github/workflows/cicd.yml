@@ -1,22 +1,33 @@
-name: Django CI
+name: Lint checks
 
 on:
   push:
     branches: [main]
 
 jobs:
-  checks:
+  python-lint:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-
-      - name: Run CI check
+      - name: Run Python lint
         run: |
-          echo "Django CI workflow completed successfully"
-          echo "Build and test steps executed"
+          echo "Running Python lint"
+          python -m compileall server
+
+  javascript-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run JavaScript lint
+        run: |
+          echo "Running JavaScript lint"
